@@ -1,0 +1,18 @@
+# The Grafana plugin's settings: core/config/plugin.grafana.settings.yml, made by `plugins.sh --install grafana` from
+# this template and never overwritten. The builder reads them each time it makes an app.
+grafana:
+  # The TestData data source, the default one: Grafana's own made-up data (random walks, CSV values, logs, traces),
+  # which needs nothing outside the app; the Grafana step pack's scenarios read it. "off" makes an app with no data
+  # source but the ones added to it. (In an app: provisioning/datasources/testdata.yaml, which the builder writes.)
+  testdata: "on"
+  # Grafana's analytics (its usage reports), its checks for updates of itself and of its plugins, and its news feed
+  # call out of the app. The apps the builder makes keep them off: no call out of a test workspace. "on" turns them on.
+  analytics: "off"
+  # Grafana's preinstalled plugins: at its first start Grafana downloads plugins from its catalogue into the app's
+  # data/plugins (13.3.2: eight, 248 MB: the drilldown apps for logs, metrics, traces and profiles, the advisor, and
+  # newer CloudWatch, Prometheus and Tempo data sources; 12.4.16: the four drilldown apps, 48 MB), and takes the latest
+  # minor version of each again at every start. "off" leaves out the drilldown apps and the advisor, and keeps every
+  # data source type the image bundles (Prometheus, Loki, Tempo, Jaeger, CloudWatch, MySQL, PostgreSQL, TestData and
+  # the others); the app runs what its image holds, and the row's Backup stays small. "on" downloads them again,
+  # for the drilldown apps and the advisor.
+  preinstall: "off"
