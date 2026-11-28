@@ -1,0 +1,52 @@
+# The Grafana app of this project: its official image, pinned by digest in .env, served at the project's address. It
+# runs as the project's user, with the image's own start (/run.sh, which runs Grafana's server as the container's
+# first process after its init): its data in ../data (its SQLite database, grafana.db), its provisioning in
+# ../provisioning (the TestData data source, as the plugin's settings say); analytics, the update checks, the news feed
+# and the preinstalled plugins' downloads as the plugin's settings say (off by default). A crash brings the container
+# back (restart: on-failure), and the init passes a stop on to Grafana, which closes its database. Its files are the
+# project's own, which the row's Backup archives with the project. DDEV's own db is omitted: the app's database is its
+# own (data/grafana.db), which the plugin's database hook copies and puts back. The project's web container keeps the
+# mail catcher (web:1025). Written by the Grafana builder of the workspace (the plugin's docker-compose.grafana.yaml);
+# build again rather than editing by hand.
+services:
+  web:
+    environment:
+      - HTTP_EXPOSE=8093:80,8025:8025
+      - HTTPS_EXPOSE=8457:80,8026:8025
+  grafana:
+    image: "${GRAFANA_IMAGE}"
+    container_name: ddev-${DDEV_SITENAME}-grafana
+    user: "${DDEV_UID}:${DDEV_GID}"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: on-failure
+    init: true
+    expose:
+      - "3000"
+    working_dir: /var/www/html
+    # The project's folder where the web container has it on every runtime: the data in /var/www/html/data, the
+    # provisioning in /var/www/html/provisioning.
+    volumes:
+      - ${DDEV_APPROOT}:/var/www/html
+    environment:
+      VIRTUAL_HOST: ${DDEV_HOSTNAME}
+      HTTP_EXPOSE: "80:3000"
+      HTTPS_EXPOSE: "443:3000"
+      TZ: Etc/UTC
+      GF_PATHS_DATA: /var/www/html/data
+      GF_PATHS_PLUGINS: /var/www/html/data/plugins
+      GF_PATHS_PROVISIONING: /var/www/html/provisioning
+      GF_SERVER_ROOT_URL: "${GRAFANA_ROOT_URL}"
+      GF_ANALYTICS_REPORTING_ENABLED: "${GRAFANA_ANALYTICS}"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "${GRAFANA_ANALYTICS}"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "${GRAFANA_ANALYTICS}"
+      GF_NEWS_NEWS_FEED_ENABLED: "${GRAFANA_ANALYTICS}"
+      GF_PLUGINS_PREINSTALL_DISABLED: "${GRAFANA_PREINSTALL_DISABLED}"
+    # Ready once its health check answers (its first start migrates its database: seconds, up to half a minute).
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 300s
