@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-grafana",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Grafana for Webship Workspace: the builder (`cmd-grafana-project.sh`) in every sites folder, which runs Grafana, the open-source observability platform, from its official image pinned by digest (13.3.2, or 12.4.16 with --release) in a container of its own, its data in the project's data/ folder and its provisioning in its provisioning/ folder, as the project's user (DDEV by default, or Docker Compose, Podman or Kubernetes with --runtime). Its admin gets the workspace's password through Grafana's own command line (never printed); the TestData data source, analytics and the preinstalled plugins' downloads are settings (on, off and off). Its database is copied while it runs (VACUUM INTO) and put back through the core's database hook, checked first, in a short-lived container of Python's official image; the Grafana step pack is wired into the testing setup of such an app, and its AI items go in their folders: two agents, a skill, a command and two prompts for building and testing Grafana apps.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
