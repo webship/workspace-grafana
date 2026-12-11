@@ -286,3 +286,9 @@ ISC (see `LICENSE`).
 The logo is Grafana's mark from Simple Icons (`grafana`, CC0-1.0), filled with the colour Simple Icons lists for the
 brand, `#F46800`, so it reads on a light and a dark page. Grafana and its mark are Grafana Labs': the logo names the
 software the plugin builds. It is not covered by this package's licence.
+
+## Languages
+
+The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic the plugin's menus, pages and settings labels are in Arabic; an older dashboard shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.

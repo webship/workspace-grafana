@@ -1,0 +1,11 @@
+[
+  "--install --add-users` from a sites folder",
+  "-db.db.gz: VACUUM INTO while",
+  "(dev, test, sandboxes, demos): Grafana 13.3.2 pinned by digest (`--release 12.4.16` for the last of 12.x), at https://",
+  "` sets up webship-js with the step pack @webship-js/grafana-steps on such an app: its steps sign in to \"the",
+  "`bash cmd-tools-testing.sh",
+  "from its official image in a container of its own, with `bash cmd-grafana-project.sh",
+  "its provisioning in",
+  "The app runs as the project's user with the image's own start; its data (its SQLite database, grafana.db) is in the project's",
+  "The row's Backup archives the project; beside the archive the plugin writes a consistent copy of its database ("
+]
