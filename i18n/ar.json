@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder": "--install --add-users` من مجلد مواقع",
+  "-db.db.gz: VACUUM INTO while": "-db.db.gz: ‏VACUUM INTO أثناء",
+  "(dev, test, sandboxes, demos): Grafana 13.3.2 pinned by digest (`--release 12.4.16` for the last of 12.x), at https://": "(dev, test, sandboxes, demos): Grafana 13.3.2 مثبّتًا بـ digest (`--release 12.4.16` لآخر إصدار من 12.x)، على https://",
+  "` sets up webship-js with the step pack @webship-js/grafana-steps on such an app: its steps sign in to \"the": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/grafana-steps على تطبيق كهذا: خطواتها تسجّل الدخول إلى \"the",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "from its official image in a container of its own, with `bash cmd-grafana-project.sh": "من صورته الرسمية في حاوية خاصة به، بالأمر `bash cmd-grafana-project.sh",
+  "its provisioning in": "وإعداداته المسبقة (provisioning) في",
+  "The app runs as the project's user with the image's own start; its data (its SQLite database, grafana.db) is in the project's": "يعمل التطبيق بمستخدم المشروع وبأمر البدء الخاص بالصورة؛ وبياناته (قاعدة بيانات SQLite، grafana.db) في مجلد المشروع",
+  "The row's Backup archives the project; beside the archive the plugin writes a consistent copy of its database (": "يؤرشف زر النسخ الاحتياطي في الصف المشروع؛ وتكتب الإضافة بجانب الأرشيف نسخة متّسقة من قاعدة بياناته (",
+  "Grafana": "Grafana"
+}
