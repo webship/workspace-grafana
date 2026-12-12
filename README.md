@@ -277,6 +277,10 @@ CI runs the same on Node.js 24 and 26, and checks that every shell script parses
 
 `tests/fixtures/step-definitions.txt` holds the step definitions of the step pack and of webship-js, read from their packages: every phrase an AI item shows must match one of them.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 ISC (see `LICENSE`).
