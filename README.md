@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-grafana
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-grafana) · [GitHub](https://github.com/webship/workspace-grafana) · [Issues](https://github.com/webship/workspace-grafana/issues) · [Releases](https://github.com/webship/workspace-grafana/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/grafana) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Grafana for the [Webship Workspace](https://github.com/webship/workspace) dashboard. It brings:
 
 - a builder that runs Grafana, the open-source observability platform, from its official image in a container of its own, and gives its admin the workspace's password;
@@ -18,7 +22,7 @@ The workspace is container-based (DDEV by default). An app is a row like any oth
 
 The builder builds on DDEV by default, and with `--runtime` on Docker Compose, Podman or a Kubernetes cluster: see [Runtimes](#runtimes). It needs Webship Workspace 1.0.42 or newer, the core with the database hook (webship/workspace#937), and says so on an older one before it makes anything.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -27,6 +31,8 @@ bash core/scripts/plugins.sh --activate grafana --with-needs    # plugins.grafan
 bash core/scripts/plugins.sh --install grafana                  # the builder, functions, args, AI items, its settings file
 bash core/scripts/plugins.sh --configure grafana                # its settings: TestData, analytics, the preinstalled plugins
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require grafana --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays.
@@ -96,6 +102,18 @@ project are named `grafana`: `cmd-tools-add-users.sh <name> grafana`.
 | Accounts | WP-CLI | Grafana's own admin, its password given through Grafana's own command line |
 | Backup and Restore | DDEV's `export-db` and `import-db` | The plugin's database hook: a consistent copy by SQLite (`VACUUM INTO`), checked before it is put back with the app stopped |
 | Testing | The WordPress pack | The Grafana pack, which reads dashboards by their panels, sets their time range and variables, and waits on the app's own state |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Grafana (the build makes them with its own tools).
+
+| User | Role in Grafana | What they can do |
+| --- | --- | --- |
+| `admin` | Server Admin + org Admin | Users, orgs, data sources, everything |
+
+More roles: planned (`editor`, `viewer`).
+
+Roles as Grafana documents them: https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/
 
 ## The commands
 
